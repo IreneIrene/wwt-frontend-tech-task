@@ -1,67 +1,101 @@
-import { ChangeEvent, useState } from 'react'
+import { useState } from 'react'
+import { useTranslation } from 'react-i18next'
 
-import filtersData from '../../../shared/temp/filterData.json'
+import '@shared/i18n/i18n'
+import filtersData from '@shared/temp/filterData.json'
+import { Button } from '@shared/ui/Button'
+
+import { ApplyFiltersConfirmationModal } from './ApplyFiltersConfirmationModal'
+import { FiltersConfig, FiltersModal } from './FiltersModal'
+
+type Modal = 'filters' | 'confirmation'
 
 export const App = () => {
-	const [isModalOpen, setIsModalOpen] = useState(false)
-	const [filters, setFilters] = useState<Record<string, boolean>>({})
-	const openModal = () => {
-		setIsModalOpen(true)
+	const { t } = useTranslation()
+	const [openModals, setOpenModals] = useState<Record<Modal, boolean>>({
+		filters: false,
+		confirmation: false
+	})
+	const [selectedFilters, setSelectedFilters] = useState<
+		Record<string, string[]>
+	>({})
+	const [showSelectedFilters, setShowSelectedFilters] = useState(false)
+
+	const openModal = (modal: Modal) => {
+		setOpenModals(prevState => {
+			return {
+				...prevState,
+				[modal]: true
+			}
+		})
 	}
-	const closeModal = () => {
-		setIsModalOpen(false)
+	const closeModal = (modal: Modal) => {
+		setOpenModals(prevState => {
+			return {
+				...prevState,
+				[modal]: false
+			}
+		})
 	}
 	const applyFilters = () => {
-		alert(`Applied filters: ${JSON.stringify(filters)}`)
+		setShowSelectedFilters(true)
+		closeModal('filters')
+		closeModal('confirmation')
 	}
-	const getUpdateFilters =
-		(filterName: string) =>
-		(event: ChangeEvent<HTMLInputElement, HTMLInputElement>) => {
-			setFilters(prevState => {
-				return {
-					...prevState,
-					[filterName]: event.target.checked
-				}
-			})
-		}
+	const updateFilters = (
+		filterId: string,
+		optionId: string,
+		checked: boolean
+	) => {
+		setSelectedFilters(prevState => {
+			const currentOptions = prevState[filterId] ?? []
+
+			return {
+				...prevState,
+				[filterId]: checked
+					? [...currentOptions, optionId]
+					: currentOptions.filter(id => id !== optionId)
+			}
+		})
+	}
 
 	return (
-		<section className="w-full h-dvh flex items-center justify-center">
-			{/* eslint-disable-next-line i18next/no-literal-string */}
-			<div>
-				<div>
-					<button onClick={openModal}>Filters</button>
-				</div>
-				{isModalOpen && (
-					<div style={{ border: '1px solid black' }}>
-						<h1>Filter</h1>
-						<hr />
-						{filtersData.filterItems.map(item => {
-							return (
-								<div key={item.id}>
-									<h2>{item.name}</h2>
-									<div>
-										{item.options.map(option => {
-											return (
-												<div key={option.id}>
-													<input
-														type="checkbox"
-														value={String(filters[option.name])}
-														onChange={getUpdateFilters(option.name)}
-													/>
-													{option.name}
-												</div>
-											)
-										})}
-									</div>
-								</div>
-							)
-						})}
-						<button onClick={applyFilters}>Apply</button>
-						<button onClick={closeModal}>Cancel</button>
-					</div>
-				)}
+		<section className="w-full min-h-dvh flex flex-col items-center justify-center">
+			<div className="mb-6">
+				<Button
+					type="button"
+					onClick={() => openModal('filters')}
+					variant="primary"
+				>
+					{t('filtersButton')}
+				</Button>
 			</div>
+			{showSelectedFilters && (
+				<div>
+					<pre data-testid="selected-filters-output">
+						{JSON.stringify(selectedFilters, null, 2)}
+					</pre>
+				</div>
+			)}
+			<FiltersModal
+				filters={selectedFilters}
+				filtersConfig={filtersData as FiltersConfig}
+				isOpen={openModals.filters}
+				onApply={() => openModal('confirmation')}
+				onChange={updateFilters}
+				onClose={() => closeModal('filters')}
+			/>
+			<ApplyFiltersConfirmationModal
+				isOpen={openModals.confirmation}
+				onApply={applyFilters}
+				onCancel={() => {
+					closeModal('filters')
+					closeModal('confirmation')
+				}}
+				onClose={() => {
+					closeModal('confirmation')
+				}}
+			/>
 		</section>
 	)
 }
