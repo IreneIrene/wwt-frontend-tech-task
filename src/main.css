@@ -1,2 +1,14 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
 @import 'tailwindcss';
 @import 'tw-animate-css';
+
+@theme {
+	--color-orange: #ff5f00;
+	--color-text-primary: #31393c;
+	--color-border-secondary: #b4b4b4;
+	--font-inter: 'Inter', sans-serif;
+}
+
+body {
+	@apply text-text-primary font-inter;
+}
