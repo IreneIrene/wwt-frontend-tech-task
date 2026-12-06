@@ -1,4 +1,4 @@
-import { Button } from '@shared/ui/Button'
+import { Button } from '@shared/ui/Button/Button.tsx'
 import { render, screen } from '@testing-library/react'
 import { describe, expect } from 'vitest'
 

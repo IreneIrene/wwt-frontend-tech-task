@@ -1,7 +1,7 @@
 import { ReactNode, useEffect, useId } from 'react'
 import { createPortal } from 'react-dom'
 
-import { isModalRegistered, isTopModal, registerModal } from './utils/modal'
+import { isModalRegistered, isTopModal, registerModal } from './lib/modal'
 
 type ModalProps = {
 	'aria-labelledby'?: string

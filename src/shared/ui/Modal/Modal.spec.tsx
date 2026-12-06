@@ -1,7 +1,8 @@
-import { Modal } from '@shared/ui/Modal'
 import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { describe, test, vi } from 'vitest'
+
+import { Modal } from './Modal'
 
 const renderComponent = (props?: {
 	isOpen?: boolean

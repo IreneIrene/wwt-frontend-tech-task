@@ -2,8 +2,8 @@ import { useTranslation } from 'react-i18next'
 
 import { XMarkIcon } from '@heroicons/react/24/outline'
 import { FilterItem } from '@shared/api/types/Filter'
-import { Button } from '@shared/ui/Button'
-import { Modal } from '@shared/ui/Modal'
+import { Button } from '@shared/ui/Button/Button.tsx'
+import { Modal } from '@shared/ui/Modal/Modal'
 
 export type FiltersConfig = {
 	filterItems: FilterItem[]
