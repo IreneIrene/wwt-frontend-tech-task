@@ -57,11 +57,8 @@ describe('isModalRegistered -', () => {
 	const modalId1 = 'modalId1'
 	const modalId2 = 'modalId2'
 
-	beforeEach(() => {
+	test("returns true when the modal is registered'", () => {
 		registerModal(modalId1)
-	})
-
-	test("returns false when the modal is registered'", () => {
 		expect(isModalRegistered(modalId1)).toBe(true)
 	})
 
