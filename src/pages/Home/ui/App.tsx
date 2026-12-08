@@ -19,7 +19,9 @@ export const App = () => {
 	const [selectedFilters, setSelectedFilters] = useState<
 		Record<string, string[]>
 	>({})
-	const [showSelectedFilters, setShowSelectedFilters] = useState(false)
+	const [appliedFilters, setAppliedFilters] = useState<
+		Record<string, string[]>
+	>({})
 
 	const openModal = (modal: Modal) => {
 		setOpenModals(prevState => {
@@ -38,7 +40,7 @@ export const App = () => {
 		})
 	}
 	const applyFilters = () => {
-		setShowSelectedFilters(true)
+		setAppliedFilters(selectedFilters)
 		closeModal('filters')
 		closeModal('confirmation')
 	}
@@ -70,20 +72,21 @@ export const App = () => {
 					{t('filtersButton')}
 				</Button>
 			</div>
-			{showSelectedFilters && (
-				<div>
-					<pre data-testid="selected-filters-output">
-						{JSON.stringify(selectedFilters, null, 2)}
-					</pre>
-				</div>
-			)}
+			<div>
+				<pre data-testid="selected-filters-output">
+					{JSON.stringify(appliedFilters, null, 2)}
+				</pre>
+			</div>
 			<FiltersModal
 				filters={selectedFilters}
 				filtersConfig={filtersData as FiltersConfig}
 				isOpen={openModals.filters}
 				onApply={() => openModal('confirmation')}
 				onChange={updateFilters}
-				onClose={() => closeModal('filters')}
+				onClose={() => {
+					closeModal('filters')
+					setSelectedFilters(appliedFilters)
+				}}
 			/>
 			<ApplyFiltersConfirmationModal
 				isOpen={openModals.confirmation}
@@ -91,6 +94,7 @@ export const App = () => {
 				onCancel={() => {
 					closeModal('filters')
 					closeModal('confirmation')
+					setSelectedFilters(appliedFilters)
 				}}
 				onClose={() => {
 					closeModal('confirmation')
