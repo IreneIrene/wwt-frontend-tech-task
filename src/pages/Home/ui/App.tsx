@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next'
 
 import '@shared/i18n/i18n'
 import filtersData from '@shared/temp/filterData.json'
-import { Button } from '@shared/ui/Button/Button.tsx'
+import { Button } from '@shared/ui/Button'
 
 import { ApplyFiltersConfirmationModal } from './ApplyFiltersConfirmationModal/ApplyFiltersConfirmationModal'
 import { FiltersConfig, FiltersModal } from './FiltersModal/FiltersModal'

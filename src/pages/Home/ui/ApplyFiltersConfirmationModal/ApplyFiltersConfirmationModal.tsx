@@ -1,8 +1,8 @@
 import { useTranslation } from 'react-i18next'
 
 import { XMarkIcon } from '@heroicons/react/24/outline'
-import { Button } from '@shared/ui/Button/Button'
-import { Modal } from '@shared/ui/Modal/Modal'
+import { Button } from '@shared/ui/Button'
+import { Modal } from '@shared/ui/Modal'
 
 type ConfirmationModalProps = {
 	isOpen: boolean
